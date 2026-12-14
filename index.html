@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>AR Fire Pump | Media Pembelajaran</title>
+  <meta name="description" content="Media pembelajaran interaktif lima jenis fire pump dengan visualisasi model 3D dan augmented reality.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <style>
+    :root{--bg:#f3f5f7;--ink:#15202b;--muted:#687583;--red:#d9342b;--red2:#a91f1b;--navy:#101820;--card:#fff;--line:#e3e8ed;--soft:#fff1ef}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+    a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(16,24,32,.96);backdrop-filter:blur(12px);color:white;border-bottom:1px solid #ffffff1a}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-family:'Space Grotesk';font-weight:700;letter-spacing:.02em}
+    .brand-mark{width:36px;height:36px;border-radius:10px;background:var(--red);display:grid;place-items:center;font-size:19px}
+    .navlinks{display:flex;gap:26px;color:#cbd3da;font-size:14px}.navlinks a:hover{color:#fff}.nav-cta,.btn{border:0;border-radius:10px;padding:12px 18px;background:var(--red);color:white;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s}
+    .nav-cta:hover,.btn:hover{background:var(--red2);transform:translateY(-1px)}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.dark{background:var(--navy)}
+    .hero{background:var(--navy);color:white;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #ffffff12;border-radius:50%;right:-100px;top:-220px;box-shadow:0 0 0 50px #ffffff08,0 0 0 100px #ffffff05}
+    .hero-inner{min-height:510px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:70px 0;position:relative;z-index:1}
+    .eyebrow{color:#ff8b82;text-transform:uppercase;font-size:12px;letter-spacing:.16em;font-weight:700}.hero h1{font:700 clamp(42px,6vw,72px)/1.02 'Space Grotesk';letter-spacing:-.055em;margin:16px 0}
+    .hero h1 span{color:#ff6157}.hero p{color:#c0c9d1;line-height:1.8;max-width:520px;font-size:16px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-visual{position:relative;min-height:330px;display:grid;place-items:center}.hero-visual img{width:100%;max-height:390px;object-fit:contain;filter:drop-shadow(0 24px 30px #0008)}
+    .floating-tag{position:absolute;bottom:22px;left:8px;padding:12px 16px;border:1px solid #ffffff2b;background:#ffffff12;backdrop-filter:blur(10px);border-radius:12px;color:#e8edf1;font-size:12px}
+    section{padding:76px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.section-head h2{font:700 clamp(28px,4vw,40px)/1.1 'Space Grotesk';margin:8px 0 0;letter-spacing:-.04em}.section-head p{color:var(--muted);max-width:430px;line-height:1.7;margin:0}
+    .pump-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.pump-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.22s;display:flex;flex-direction:column}.pump-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px #15202b12}
+    .pump-image{height:210px;background:#fff;display:grid;place-items:center;padding:14px;border-bottom:1px solid var(--line)}.pump-image img{width:100%;height:100%;object-fit:contain}
+    .pump-info{padding:19px;display:flex;flex-direction:column;flex:1}.number{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--red);font-weight:700}.pump-info h3{font:700 20px 'Space Grotesk';margin:7px 0}.pump-info p{color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 18px}.card-actions{display:flex;gap:9px;margin-top:auto}.card-actions button{flex:1;padding:10px 12px;border-radius:9px;font-size:13px}
+    .learn{background:#fff}.learn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.learn-item{padding:24px;border:1px solid var(--line);border-radius:15px;background:#fff}.learn-icon{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--red);font-size:20px}.learn-item h3{font:600 17px 'Space Grotesk';margin:16px 0 7px}.learn-item p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
+    .ar-section{background:var(--navy);color:#fff}.ar-panel{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}.ar-panel h2{font:700 clamp(30px,4vw,44px)/1.1 'Space Grotesk';margin:10px 0 14px}.ar-panel p{color:#bdc7cf;line-height:1.8}.ar-steps{display:grid;gap:12px;margin:22px 0}.ar-step{display:flex;gap:12px;align-items:center;color:#e2e8ed;font-size:14px}.ar-step b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#ffffff18;color:#ff8077}
+    .ar-box{background:#1b2833;border:1px solid #ffffff20;border-radius:18px;padding:25px}.ar-box label{display:block;font-size:13px;font-weight:700;margin-bottom:10px}.ar-box input{width:100%;padding:12px;background:#101820;color:#fff;border:1px solid #53616d;border-radius:9px}.ar-box small{display:block;color:#aebbc5;line-height:1.6;margin-top:12px}.status{font-size:13px;color:#ffb0aa;margin-top:12px;min-height:20px}
+    footer{background:#0b1117;color:#9aa6b0;padding:28px 0;font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .modal{position:fixed;inset:0;z-index:50;background:#071018eF;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-card{width:min(960px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;color:var(--ink);position:relative}.modal-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px}.modal-head h3{font:700 20px 'Space Grotesk';margin:0}.close{border:0;background:#edf0f2;border-radius:8px;width:36px;height:36px;font-size:20px}.viewer-wrap{background:#f4f6f8;padding:12px}.viewer{height:min(58vh,520px);width:100%;background:#f4f6f8}.viewer model-viewer{width:100%;height:100%;--poster-color:transparent}.viewer-note{padding:14px 22px;color:var(--muted);font-size:13px;line-height:1.6}
+    .scanner-modal .modal-card{background:#101820;color:#fff}.scanner-stage{height:min(68vh,600px);background:#000;position:relative;overflow:hidden}.scanner-stage a-scene{width:100%;height:100%}.scanner-help{padding:15px 20px;color:#c2ccd4;font-size:13px;line-height:1.6}.scanner-help strong{color:#fff}
+    @media(max-width:850px){.hero-inner{grid-template-columns:1fr;padding:58px 0}.hero-visual{min-height:220px}.hero-visual img{max-height:270px}.pump-grid{grid-template-columns:repeat(2,1fr)}.ar-panel{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:12px}}
+    @media(max-width:560px){.container{width:min(100% - 28px,1160px)}.nav{height:62px}.navlinks{display:none}.nav-cta{padding:10px 12px;font-size:12px}.hero-inner{padding:48px 0}.hero-visual{min-height:180px}.pump-grid,.learn-grid{grid-template-columns:1fr}.pump-image{height:220px}section{padding:56px 0}.card-actions{flex-direction:column}.modal{padding:8px}.modal-card{max-height:96vh}}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container nav">
+  <a class="brand" href="#"><span class="brand-mark">✚</span><span>AR FIRE PUMP</span></a>
+  <nav class="navlinks"><a href="#pompa">Katalog Pompa</a><a href="#pembelajaran">Pembelajaran</a><a href="#ar">Augmented Reality</a></nav>
+  <a class="nav-cta" href="#ar">Mulai Scan <span>↗</span></a>
+</div></header>
+<main>
+  <section class="hero"><div class="container hero-inner">
+    <div><div class="eyebrow">Media Pembelajaran Interaktif</div><h1>Kenali Fire Pump.<br><span>Jelajahi 3D.</span></h1>
+      <p>Pelajari lima jenis pompa pemadam kebakaran melalui gambar, informasi dasar, dan visualisasi model tiga dimensi. Putar model untuk mengenali bentuk dan komponennya.</p>
+      <div class="hero-actions"><a class="btn" href="#pompa">Jelajahi Pompa <span>→</span></a><a class="btn secondary" href="#ar">Buka AR</a></div>
+    </div>
+    <div class="hero-visual"><img src="assets/horizontal-split-case.webp" alt="Horizontal Split Case Fire Pump"><div class="floating-tag">5 JENIS FIRE PUMP · 2D + 3D + AR</div></div>
+  </div></section>
+  <section id="pompa"><div class="container">
+    <div class="section-head"><div><div class="eyebrow">Katalog pembelajaran</div><h2>Pilih jenis fire pump</h2></div><p>Pilih salah satu pompa untuk melihat gambar 2D atau membuka model 3D interaktif yang dapat diputar dan diperbesar.</p></div>
+    <div class="pump-grid" id="pumpGrid"></div>
+  </div></section>
+  <section class="learn" id="pembelajaran"><div class="container">
+    <div class="section-head"><div><div class="eyebrow">Cara menggunakan</div><h2>Belajar dalam tiga langkah</h2></div><p>Alur penggunaan media pembelajaran AR Fire Pump dari poster sampai model pompa tampil di layar.</p></div>
+    <div class="learn-grid">
+      <article class="learn-item"><div class="learn-icon">▦</div><h3>01. Scan QR Code</h3><p>Pindai QR Code pada poster untuk membuka website AR Fire Pump melalui browser perangkat.</p></article>
+      <article class="learn-item"><div class="learn-icon">◎</div><h3>02. Pilih dan scan gambar</h3><p>Izinkan akses kamera, lalu arahkan kamera ke salah satu gambar target pompa yang tersedia.</p></article>
+      <article class="learn-item"><div class="learn-icon">◇</div><h3>03. Amati model 3D</h3><p>Ketika target dikenali, model pompa ditampilkan. Amati bentuknya dan pelajari informasi yang tersedia.</p></article>
+    </div>
+  </div></section>
+  <section class="ar-section" id="ar"><div class="container ar-panel">
+    <div><div class="eyebrow">Augmented Reality</div><h2>Hidupkan pompa melalui kamera.</h2><p>Gunakan kamera perangkat untuk mengenali gambar target dan menampilkan model 3D pada tampilan AR.</p>
+      <div class="ar-steps"><div class="ar-step"><b>1</b> Siapkan gambar target pompa yang tercetak atau tampil di layar lain.</div><div class="ar-step"><b>2</b> Muat file target AR (.mind) satu kali pada panel ini.</div><div class="ar-step"><b>3</b> Izinkan kamera, lalu arahkan ke salah satu dari lima gambar target.</div></div>
+    </div>
+    <div class="ar-box"><div class="learn-icon" style="margin-bottom:14px">◎</div><label>Target AR sudah terpasang</label><p style="margin:0;color:#d2dbe2;font-size:13px">Website sudah memuat data pengenal untuk kelima gambar pompa. Tidak perlu memilih file target secara manual.</p><button class="btn" id="startAR" style="width:100%;margin-top:18px">Aktifkan Kamera AR ↗</button><div class="status" id="arStatus">Siap digunakan. Tekan Aktifkan Kamera AR dan izinkan akses kamera.</div><small>Buka website melalui HTTPS (GitHub Pages) atau localhost agar browser mengizinkan akses kamera. Arahkan kamera ke salah satu gambar target yang digunakan saat proses compile.</small></div>
+  </div></section>
+</main>
+<footer><div class="container footer-inner"><span>AR FIRE PUMP · Media Pembelajaran</span><span>Universitas Negeri Jakarta</span></div></footer>
+
+<div class="modal" id="modelModal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h3 id="modelTitle">Model 3D</h3><button class="close" data-close="modelModal" aria-label="Tutup">×</button></div><div class="viewer-wrap"><div class="viewer"><model-viewer id="modelViewer" camera-controls auto-rotate shadow-intensity="1" exposure="1" interaction-prompt="auto" alt="Model 3D fire pump"></model-viewer></div></div><div class="viewer-note">Geser untuk memutar model, cubit atau gunakan scroll untuk memperbesar dan memperkecil tampilan.</div></div></div>
+<div class="modal scanner-modal" id="scannerModal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h3>AR Fire Pump Scanner</h3><button class="close" id="closeScanner" aria-label="Tutup">×</button></div><div class="scanner-stage" id="scannerStage"></div><div class="scanner-help"><strong>Arahkan kamera ke gambar target.</strong> Pastikan gambar terlihat jelas dan mendapat pencahayaan yang cukup. Ketuk tombol tutup untuk menghentikan kamera.</div></div></div>
+
+<script>
+const pumps = [
+ {name:"Diesel Engine Fire Pump",short:"Penggerak mesin diesel",image:"assets/diesel-engine.webp",model:"assets/diesel-engine.glb",desc:"Unit pompa kebakaran dengan penggerak mesin diesel."},
+ {name:"Horizontal Split Case",short:"Penggerak elektrik",image:"assets/horizontal-split-case.webp",model:"assets/horizontal-split-case.glb",desc:"Pompa sentrifugal horizontal dengan casing yang terbagi menjadi dua bagian."},
+ {name:"Vertical Turbine Fire Pump",short:"Pompa turbin vertikal",image:"assets/vertical-turbine.webp",model:"assets/vertical-turbine.glb",desc:"Pompa vertikal yang dirancang untuk mengambil air dari sumber di bawah posisi pompa."},
+ {name:"End Suction Fire Pump",short:"Pompa hisap ujung",image:"assets/end-suction.webp",model:"assets/end-suction.glb",desc:"Pompa sentrifugal dengan aliran masuk melalui sisi ujung impeller."},
+ {name:"Jockey Pump",short:"Pompa penjaga tekanan",image:"assets/jockey-pump.webp",model:"assets/jockey-pump.glb",desc:"Pompa kecil pada sistem proteksi kebakaran untuk membantu menjaga tekanan jaringan."}
+];
+const grid=document.getElementById('pumpGrid');
+pumps.forEach((p,i)=>{
+ const el=document.createElement('article');el.className='pump-card';
+ el.innerHTML=`<div class="pump-image"><img src="${p.image}" alt="${p.name}" loading="lazy"></div><div class="pump-info"><div class="number">FIRE PUMP 0${i+1}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="card-actions"><button class="btn secondary" data-image="${i}">Lihat 2D</button><button class="btn" data-model="${i}">Lihat 3D</button></div></div>`;
+ grid.appendChild(el);
+});
+function openModel(i){const p=pumps[i];document.getElementById('modelTitle').textContent=p.name;const v=document.getElementById('modelViewer');v.src=p.model;v.alt=p.name;document.getElementById('modelModal').classList.add('open');}
+grid.addEventListener('click',e=>{
+ const m=e.target.closest('[data-model]'),im=e.target.closest('[data-image]');
+ if(m)openModel(Number(m.dataset.model));
+ if(im){const p=pumps[Number(im.dataset.image)];document.getElementById('modelTitle').textContent=p.name+' · Gambar 2D';const v=document.getElementById('modelViewer');v.removeAttribute('src');v.poster=p.image;document.getElementById('modelModal').classList.add('open');}
+});
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.close).classList.remove('open')));
+document.getElementById('modelModal').addEventListener('click',e=>{if(e.target.id==='modelModal')e.currentTarget.classList.remove('open')});
+const mindUrl = new URL('assets/targets.mind', document.baseURI).href;
+let scene=null, arStarted=false;
+const status=document.getElementById('arStatus');
+document.getElementById('startAR').addEventListener('click',async()=>{
+ if(!navigator.mediaDevices?.getUserMedia){status.textContent='Browser tidak mendukung akses kamera. Gunakan browser modern melalui HTTPS.';return;}
+ const modal=document.getElementById('scannerModal');modal.classList.add('open');
+ const stage=document.getElementById('scannerStage');stage.innerHTML='';
+ const loadScript=(src)=>new Promise((resolve,reject)=>{
+   const existing=[...document.scripts].find(x=>x.src===src);
+   if(existing){if(existing.dataset.loaded==='yes'){resolve();return;}existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return;}
+   const tag=document.createElement('script');tag.src=src;tag.onload=()=>{tag.dataset.loaded='yes';resolve();};tag.onerror=reject;document.head.appendChild(tag);
+ });
+ try { await loadScript('https://aframe.io/releases/1.5.0/aframe.min.js'); await loadScript('https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js'); }
+ catch(err){status.textContent='Library AR gagal dimuat. Periksa koneksi internet lalu coba lagi.';return;}
+ {
+   scene=document.createElement('a-scene');
+   scene.setAttribute('mindar-image',`imageTargetSrc: ${mindUrl}; autoStart: false; uiScanning: yes; uiLoading: yes;`);
+   scene.setAttribute('embedded','');scene.setAttribute('color-space','sRGB');scene.setAttribute('renderer','colorManagement: true, physicallyCorrectLights: true');scene.setAttribute('vr-mode-ui','enabled: false');scene.setAttribute('device-orientation-permission-ui','enabled: false');
+   const assets=document.createElement('a-assets');
+   pumps.forEach((p,i)=>{const a=document.createElement('a-asset-item');a.id='pump-model-'+i;a.src=p.model;assets.appendChild(a);});
+   scene.appendChild(assets);
+   pumps.forEach((p,i)=>{const anchor=document.createElement('a-entity');anchor.setAttribute('mindar-image-target',`targetIndex: ${i}`);const model=document.createElement('a-entity');model.setAttribute('gltf-model',`#pump-model-${i}`);model.setAttribute('scale','0.15 0.15 0.15');model.setAttribute('position','0 0 0');model.setAttribute('rotation','0 0 0');anchor.appendChild(model);scene.appendChild(anchor);});
+   const camera=document.createElement('a-camera');camera.setAttribute('position','0 0 0');camera.setAttribute('look-controls','enabled: false');scene.appendChild(camera);stage.appendChild(scene);
+   scene.addEventListener('loaded',async()=>{try{await scene.systems['mindar-image-system'].start();arStarted=true;}catch(err){status.textContent='Kamera tidak dapat dimulai: '+err.message;}},{once:true});
+ }
+});
+async function stopAR(){if(scene&&arStarted){try{await scene.systems['mindar-image-system'].stop();}catch(e){} }arStarted=false;scene=null;document.getElementById('scannerStage').innerHTML='';document.getElementById('scannerModal').classList.remove('open');}
+document.getElementById('closeScanner').addEventListener('click',stopAR);
+document.getElementById('scannerModal').addEventListener('click',e=>{if(e.target.id==='scannerModal')stopAR()});
+</script>
+</body></html>
