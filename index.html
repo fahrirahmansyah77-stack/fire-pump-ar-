@@ -99,7 +99,7 @@ grid.addEventListener('click',e=>{
 });
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.close).classList.remove('open')));
 document.getElementById('modelModal').addEventListener('click',e=>{if(e.target.id==='modelModal')e.currentTarget.classList.remove('open')});
-const mindUrl = new URL('assets/targets.mind', document.baseURI).href;
+const mindUrl = new URL('targets.mind', document.baseURI).href;
 let scene=null, arStarted=false;
 const status=document.getElementById('arStatus');
 document.getElementById('startAR').addEventListener('click',async()=>{
